@@ -1,18 +1,17 @@
+/* Swiss typographic roster: a 12-column grid, a strict type scale and hairline rules do the work; no boxes, one red. */
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
 
-  --color-paper: #f6f4ee;
-  --color-card: #fffdf8;
-  --color-ink: #1d1c19;
-  --color-muted: #6b675d;
-  --color-rule: #e2ddd0;
-  --color-accent: #1f6f50;
-  --color-accent-dark: #185a41;
-  --color-danger: #b42318;
-  --color-danger-dark: #93190f;
+  --color-paper: #f7f6f2;
+  --color-ink: #121211;
+  --color-ink-soft: #2c2c2a;
+  --color-muted: #64625c;
+  --color-rule: #d6d4cc;
+  --color-accent: #d4321c;
+  --color-accent-dark: #b02814;
 }
 
 @layer base {
@@ -20,11 +19,75 @@
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 14px;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-size: 14px;
   }
 
   ::selection {
     background-color: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility grid-12 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 1.5rem;
+
+  @media (width >= 48rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+@utility link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+  transition: background-size 200ms ease;
+
+  &:hover,
+  a:hover > &,
+  [aria-current="page"] > & {
+    background-size: 100% 1px;
+  }
+}
+
+@utility enter {
+  animation: enter 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

@@ -2,19 +2,17 @@
 defineProps<{
   title: string
   description: string
-  tag?: string
+  index?: string
 }>()
 </script>
 
 <template>
-  <article class="rounded-md border border-rule bg-card p-4">
-    <p v-if="tag" class="mb-2 font-mono text-[11px] uppercase tracking-wider text-accent">
-      {{ tag }}
-    </p>
-    <h3 class="text-[14px] font-semibold">
+  <article class="grid gap-y-1.5 border-t border-rule py-5 md:grid-cols-9 md:gap-x-6">
+    <h3 class="flex gap-3 text-[15px] font-semibold tracking-tight md:col-span-3">
+      <span v-if="index" class="font-mono text-[12px] leading-[22px] font-normal text-muted">{{ index }}</span>
       {{ title }}
     </h3>
-    <p class="mt-1 text-[13px] leading-relaxed text-muted">
+    <p class="max-w-[60ch] text-[14px] leading-relaxed text-muted md:col-span-6">
       {{ description }}
     </p>
   </article>

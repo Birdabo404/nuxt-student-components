@@ -10,59 +10,32 @@ const props = defineProps<{
 
 const { baseURL } = useRuntimeConfig().app
 
-const initials = computed(() =>
-  props.name
-    .split(' ')
-    .map(part => part[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase(),
-)
+const intake = computed(() => props.studentId.slice(0, props.studentId.indexOf('-') + 1))
+const serial = computed(() => props.studentId.slice(intake.value.length))
 </script>
 
 <template>
-  <article class="flex flex-col rounded-md border border-rule bg-card">
-    <div class="flex items-center justify-between border-b border-rule px-4 py-2 font-mono text-[11px] uppercase tracking-wider">
-      <span class="text-muted">Student ID</span>
-      <span class="text-accent">{{ studentId }}</span>
+  <article class="border-t border-ink pt-3">
+    <div class="flex justify-between font-mono text-[12px] text-muted">
+      <span>Student ID</span>
+      <span>Year {{ year }}</span>
     </div>
-
-    <div class="flex items-center gap-3.5 px-4 pt-4">
-      <img
-        v-if="photo"
-        :src="`${baseURL}${photo}`"
-        :alt="name"
-        class="size-12 rounded border border-rule object-cover"
-      >
-      <div
-        v-else
-        class="flex size-12 shrink-0 items-center justify-center rounded border border-rule bg-paper font-mono text-[14px] font-medium"
-        aria-hidden="true"
-      >
-        {{ initials }}
-      </div>
-      <div class="min-w-0">
-        <h3 class="truncate text-[15px] font-semibold">
-          {{ name }}
-        </h3>
-        <p class="text-[13px] text-muted">
-          {{ course }}
-        </p>
-      </div>
-    </div>
-
-    <dl class="mx-4 mt-4 border-y border-rule text-[13px]">
-      <div class="flex justify-between gap-4 py-1.5">
-        <dt class="text-muted">
-          Year level
-        </dt>
-        <dd class="font-mono font-medium">
-          {{ year }}
-        </dd>
-      </div>
-    </dl>
-
-    <p class="px-4 py-3.5 text-[13px] leading-relaxed text-muted">
+    <p class="mt-5 font-mono text-[30px] leading-none tracking-[-0.04em] lg:text-[34px]">
+      <span class="text-muted">{{ intake }}</span>{{ serial }}
+    </p>
+    <img
+      v-if="photo"
+      :src="`${baseURL}${photo}`"
+      :alt="`Photo of ${name}`"
+      class="mt-6 aspect-[4/5] w-24 object-cover"
+    >
+    <h2 class="mt-7 text-[17px] font-semibold tracking-tight">
+      {{ name }}
+    </h2>
+    <p class="text-[13px] text-muted">
+      {{ course }}
+    </p>
+    <p class="mt-3 max-w-[42ch] text-[14px] leading-relaxed">
       {{ bio }}
     </p>
   </article>

@@ -1,30 +1,32 @@
 <script setup lang="ts">
-const { baseURL } = useRuntimeConfig().app
-
 const links = [
   { to: '/', label: 'Home' },
-  { to: '/students', label: 'Students' },
+  { to: '/students', label: 'Roster' },
   { to: '/about', label: 'About' },
 ]
 </script>
 
 <template>
-  <header class="border-b border-rule bg-card">
-    <div class="mx-auto flex h-14 max-w-4xl items-center justify-between gap-4 px-5">
-      <NuxtLink to="/" class="flex items-center gap-2.5">
-        <img :src="`${baseURL}logo.svg`" alt="" width="22" height="22">
-        <span class="text-[14px] font-semibold tracking-tight">Student Directory</span>
+  <header class="border-b border-rule">
+    <div class="wrap grid-12 items-center py-2 md:py-5">
+      <NuxtLink
+        to="/"
+        class="flex min-h-11 items-center gap-2.5 text-[14px] font-semibold tracking-tight md:col-span-3 md:min-h-0"
+      >
+        <span class="size-2.5 bg-accent" aria-hidden="true" />
+        Student Roster
       </NuxtLink>
-      <nav class="flex items-center gap-1">
-        <NuxtLink
-          v-for="link in links"
-          :key="link.to"
-          :to="link.to"
-          class="rounded px-2.5 py-1.5 text-[13px] text-muted transition-colors hover:text-ink"
-          active-class="bg-paper text-ink! font-medium"
-        >
-          {{ link.label }}
-        </NuxtLink>
+      <nav aria-label="Main" class="md:col-span-9">
+        <ul class="flex gap-6">
+          <li v-for="link in links" :key="link.to">
+            <NuxtLink
+              :to="link.to"
+              class="flex min-h-11 items-center text-[14px] text-muted transition-colors hover:text-ink aria-[current=page]:text-ink md:min-h-0"
+            >
+              <span class="link">{{ link.label }}</span>
+            </NuxtLink>
+          </li>
+        </ul>
       </nav>
     </div>
   </header>

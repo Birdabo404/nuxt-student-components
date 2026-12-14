@@ -12,13 +12,13 @@ const props = withDefaults(defineProps<{
 })
 
 const colorClasses: Record<ButtonColor, string> = {
-  primary: 'border-accent bg-accent text-white hover:bg-accent-dark',
-  neutral: 'border-rule bg-card text-ink hover:border-muted/40 hover:bg-paper',
-  danger: 'border-danger bg-danger text-white hover:bg-danger-dark',
+  primary: 'border-ink bg-ink text-paper hover:bg-ink-soft',
+  neutral: 'border-ink/25 text-ink hover:border-ink',
+  danger: 'border-accent bg-accent text-white hover:bg-accent-dark',
 }
 
 const classes = computed(() => [
-  'inline-flex h-8 items-center justify-center gap-1.5 rounded-md border px-3 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+  'inline-flex h-11 items-center justify-center gap-2 border px-4 text-[13px] font-medium whitespace-nowrap transition-[background-color,border-color,transform] duration-150 hover:-translate-y-px active:translate-y-px sm:h-8 sm:px-3',
   colorClasses[props.color],
 ])
 </script>

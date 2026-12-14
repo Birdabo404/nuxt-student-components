@@ -1,72 +1,84 @@
 <script setup lang="ts">
-useHead({ title: 'About · Student Directory' })
+useHead({ title: 'About · Student Roster' })
 
-const notes = [
+const brief = [
   {
-    title: 'Objective',
-    description: 'Practice splitting a website into reusable components and passing data into them with props.',
+    title: 'Five components',
+    description: 'A header, a footer, a student card, an info card and a button, each in its own file in app/components.',
   },
   {
-    title: 'Tools',
-    description: 'Nuxt 4 with TypeScript for the pages and components, and Tailwind CSS v4 for styling.',
+    title: 'Typed props',
+    description: 'Cards and buttons get their content through props declared with defineProps and a TypeScript type, so a missing name or an unknown color fails the type check.',
   },
   {
-    title: 'Takeaway',
-    description: 'Typed props make components predictable: the editor flags a missing name or a wrong color before the page runs.',
+    title: 'One layout',
+    description: 'Home, Roster and About share the same header and footer through the default layout.',
   },
 ]
 
 const buttons = [
-  { label: 'Save record', color: 'primary' },
+  { label: 'Save changes', color: 'primary' },
   { label: 'Cancel', color: 'neutral' },
-  { label: 'Delete record', color: 'danger' },
+  { label: 'Remove student', color: 'danger' },
 ] as const
 </script>
 
 <template>
-  <div class="space-y-12">
-    <section class="max-w-xl">
-      <h1 class="text-[22px] font-semibold tracking-tight">
+  <div class="space-y-20 md:space-y-28">
+    <header class="grid-12 gap-y-8">
+      <h1 class="enter text-[40px] leading-[1.02] font-semibold tracking-[-0.045em] md:col-span-11 md:text-[64px] lg:text-[84px]">
         About this activity
       </h1>
-      <p class="mt-2 text-[15px] leading-relaxed text-muted">
-        A school exercise on Vue components and props, built as a simple student information site.
+      <p class="max-w-[52ch] text-[15px] leading-relaxed text-muted md:col-span-6 md:col-start-4">
+        A school exercise in splitting a website into reusable Vue components and passing data
+        into them with props. Built by Clyde Heinrich with Nuxt 4, TypeScript and Tailwind CSS v4.
       </p>
+    </header>
+
+    <section class="grid-12 gap-y-4" aria-labelledby="brief-heading">
+      <h2 id="brief-heading" class="text-[13px] font-medium md:col-span-3 md:pt-5">
+        The brief
+      </h2>
+      <div class="border-b border-rule md:col-span-9">
+        <InfoCard
+          v-for="item in brief"
+          :key="item.title"
+          :title="item.title"
+          :description="item.description"
+        />
+      </div>
     </section>
 
-    <section class="grid gap-3 sm:grid-cols-3">
-      <InfoCard
-        v-for="note in notes"
-        :key="note.title"
-        :title="note.title"
-        :description="note.description"
-      />
-    </section>
-
-    <section>
-      <h2 class="mb-3 border-b border-rule pb-2 text-[13px] font-medium text-muted">
+    <section class="grid-12 gap-y-4" aria-labelledby="buttons-heading">
+      <h2 id="buttons-heading" class="text-[13px] font-medium md:col-span-3 md:pt-5">
         AppButton props
       </h2>
-      <div class="divide-y divide-rule rounded-md border border-rule bg-card">
-        <div
+      <ul class="border-b border-rule md:col-span-9">
+        <li
           v-for="button in buttons"
           :key="button.color"
-          class="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+          class="grid gap-y-3 border-t border-rule py-4 md:grid-cols-9 md:items-center md:py-3.5 md:gap-x-6"
         >
-          <code class="font-mono text-[12px] text-muted">label="{{ button.label }}" color="{{ button.color }}"</code>
-          <AppButton :label="button.label" :color="button.color" />
-        </div>
-        <div class="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-          <code class="font-mono text-[12px] text-muted">label="Home" color="neutral" to="/"</code>
-          <AppButton label="Home" color="neutral" to="/" />
-        </div>
-        <div class="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-          <code class="font-mono text-[12px] text-muted">label="Students" + slot content</code>
-          <AppButton label="Students" to="/students">
-            View all students &rarr;
-          </AppButton>
-        </div>
-      </div>
+          <code class="font-mono text-[13px] break-words md:col-span-6">color="{{ button.color }}" label="{{ button.label }}"</code>
+          <div class="md:col-span-3">
+            <AppButton :label="button.label" :color="button.color" />
+          </div>
+        </li>
+        <li class="grid gap-y-3 border-t border-rule py-4 md:grid-cols-9 md:items-center md:py-3.5 md:gap-x-6">
+          <code class="font-mono text-[13px] break-words md:col-span-6">color="neutral" label="Back to home" to="/"</code>
+          <div class="md:col-span-3">
+            <AppButton label="Back to home" color="neutral" to="/" />
+          </div>
+        </li>
+        <li class="grid gap-y-3 border-t border-rule py-4 md:grid-cols-9 md:items-center md:py-3.5 md:gap-x-6">
+          <code class="font-mono text-[13px] break-words md:col-span-6">label="Roster" to="/students" + slot text</code>
+          <div class="md:col-span-3">
+            <AppButton label="Roster" to="/students">
+              Open the roster
+            </AppButton>
+          </div>
+        </li>
+      </ul>
     </section>
   </div>
 </template>

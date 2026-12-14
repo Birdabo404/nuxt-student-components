@@ -9,8 +9,8 @@ export default defineNuxtConfig({
   },
   fonts: {
     families: [
-      { name: 'Inter', weights: [400, 500, 600] },
-      { name: 'JetBrains Mono', weights: [400, 500] },
+      { name: 'Geist', weights: [400, 500, 600] },
+      { name: 'Geist Mono', weights: [400, 500] },
     ],
   },
   app: {
